@@ -135,4 +135,6 @@ async function boot(){
  loginBusy(true);showStatus('Đang khôi phục phiên và kiểm tra quyền truy cập…',true);
  try{await cloudLoad();auth.persist();render()}catch(e){await auth.logout();lock(e.message||'Phiên không còn hợp lệ. Vui lòng đăng nhập lại.',false)}finally{loginBusy(false)}
 }
-boot();
+boot().finally(() => {
+    document.body.classList.remove('booting');
+});
