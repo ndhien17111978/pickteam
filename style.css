@@ -6,3 +6,13 @@
 #configsummary {
     display: none !important;
 }
+.authintro p {
+    white-space: nowrap;
+    max-width: none;
+    font-size: 16px;
+}
+@media (max-width: 768px) {
+    .authintro p {
+        white-space: normal;
+    }
+}
