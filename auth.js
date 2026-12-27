@@ -1,4 +1,4 @@
-/* V1.1 — Supabase REST authentication, separate from business state. */
+/* V1.2 — Supabase REST authentication, separate from business state. */
 (function(root){
 'use strict';
 const CONFIG_KEY='pickleball-v11-config', SESSION_KEY='pickleball-v11-session';
@@ -90,7 +90,7 @@ class AuthManager{
  }
 }
 function validateTeamResponse(rows){
- if(!Array.isArray(rows)||rows.length!==1)throw new AuthError('Không có quyền quản trị hoặc chưa khởi tạo database.',403);
+ if(!Array.isArray(rows)||rows.length!==1)throw new AuthError('Không có quyền truy cập hoặc chưa khởi tạo database.',403);
  const s=rows[0].payload;
  if(!s||s.version!==1||s.demo!==false||!Array.isArray(s.members)||!s.periods||!Number.isSafeInteger(rows[0].revision))throw new AuthError('Database chưa có cấu trúc dữ liệu thật hợp lệ.',403);
  return rows[0];
