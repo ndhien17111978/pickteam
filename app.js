@@ -101,8 +101,8 @@ async function cloudLoad(){
  const s=row.payload;state=s;state.selected=Object.keys(s.periods).sort().at(-1)||'';rev=row.revision;role=nextRole;mode='cloud';tab='dashboard';
 }
 function settings(){
- modal(role==='admin'?'Kết nối & sao lưu':'Thông tin tài khoản',
- '<p>'+ (role==='admin'?'Đã đăng nhập quản trị viên. Dữ liệu được lưu tập trung với kiểm soát phiên bản.':'Tài khoản Viewer chỉ xem dữ liệu chung của team; không được thay đổi hoặc sao lưu toàn bộ dữ liệu.')+'</p><div class="callout">Supabase · '+esc(auth.config.supabaseUrl)+'</div>'+btn('Tải lại dữ liệu','reload')+' '+btn('Sao lưu JSON','backup')+' '+btn('Đăng xuất','logout'),null)
+ modal(role==='admin'?'Thông tin tài khoản':'Thông tin tài khoản',
+ '<p>'+ (role==='admin'?'Tài khoản có quyền xem và quản lý dữ liệu.':'Tài khoản chỉ có quyền xem thông tin.')+'</p>'+btn('Tải lại dữ liệu','reload')+' '+btn('Sao lưu dữ liệu','backup')+' '+btn('Đăng xuất','logout'),null)
 }
 function showStatus(message='',info=false){const el=$('#authstatus');el.textContent=message;el.classList.toggle('info',info)}
 function showLogin(message='',info=false){
