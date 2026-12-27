@@ -111,7 +111,7 @@ $('#loginform').addEventListener('submit',async e=>{
   const loginName = v.email.trim().toLowerCase();
   const loginEmail = loginName.includes('@')
     ? loginName
-    : loginName + '@pickle-team.example.com';
+    : loginName + '@pick.com';
   await auth.login(input, loginEmail, v.password);
   
   await cloudLoad();
