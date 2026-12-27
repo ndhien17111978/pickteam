@@ -108,7 +108,13 @@ $('#loginform').addEventListener('submit',async e=>{
  e.preventDefault();if(busy||mode!=='login')return;const v=Object.fromEntries(new FormData(e.target));$('#login-password').value='';loginBusy(true);showStatus('Đang xác thực và kiểm tra quyền truy cập…',true);
  try{
   const cfg=configChoice();const input=cfg?.source==='file'?cfg:{supabaseUrl:v.url,supabaseKey:v.key};
-  await auth.login(input,v.email.trim(),v.password);await cloudLoad();
+  const loginName = v.email.trim().toLowerCase();
+  const loginEmail = loginName.includes('@')
+    ? loginName
+    : loginName + '@pickle-team.example.com';
+  await auth.login(input, loginEmail, v.password);
+  
+  await cloudLoad();
   const saved=auth.rememberConfig(),sessionSaved=auth.persist();configExpanded=false;render();toast(saved&&sessionSaved?'Đăng nhập thành công.':'Đăng nhập thành công, nhưng trình duyệt không cho lưu cấu hình hoặc phiên.');
  }catch(e){await auth.logout();lock(e.message||'Đăng nhập thất bại.',false)}finally{v.password='';loginBusy(false)}
 });
