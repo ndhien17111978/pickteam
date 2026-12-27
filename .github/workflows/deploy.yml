@@ -1,0 +1,73 @@
+name: Deploy Website with Auto Cache Busting
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Automatic Cache Busting
+        run: |
+          mkdir -p _site
+
+          cp index.html guide.html style.css \
+             config.js core.js auth.js app.js _site/
+
+          python3 <<'PY'
+          import os
+          import re
+          import json
+          from pathlib import Path
+
+          version = os.environ["GITHUB_SHA"][:8]
+
+          pattern = r'''((?:src|href)=["'](?:\./)?(?:style\.css|config\.js|core\.js|auth\.js|app\.js))(?:\?v=[^"']*)?(["'])'''
+
+          for file in Path("_site").glob("*.html"):
+              content = file.read_text(encoding="utf-8")
+              content = re.sub(
+                  pattern,
+                  lambda m: m.group(1) + "?v=" + version + m.group(2),
+                  content
+              )
+              file.write_text(content, encoding="utf-8")
+
+          Path("_site/version.json").write_text(
+              json.dumps({"version": version}),
+              encoding="utf-8"
+          )
+
+          print("Deployed version:", version)
+          PY
+
+      - name: Upload Pages Artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: '_site'
+
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
