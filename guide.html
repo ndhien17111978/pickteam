@@ -24,16 +24,13 @@ nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-
             </span>
         </a>
 
-        <a href="./index.html"
-           onclick="if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) {
-               event.preventDefault();
-               history.back();
-           }"
-           style="color:white;
-                  text-decoration:none;
-                  border:1px solid #8AB2A0;
-                  padding:8px 12px;
-                  border-radius:8px;">
+        <a id="back-link"
+        href="./"
+        style="color:white;
+                text-decoration:none;
+                border:1px solid #8AB2A0;
+                padding:8px 12px;
+                border-radius:8px;">
             ← Quay lại
         </a>
 
@@ -70,5 +67,40 @@ nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-
 <details><summary>Làm sao lưu báo cáo hoặc sao lưu?</summary><p>Admin có thể chọn Tổng quan → CSV kỳ, In / PDF hoặc Sao lưu JSON. Giữ file sao lưu ở nơi riêng tư, không đăng lên GitHub công khai. Viewer không có chức năng này.</p></details>
 </section>
 </main><footer><div class="wrap footer"><span>PICKLEBALL VUI-KHỎE · Hướng dẫn sử dụng</span><button class="print" type="button" onclick="window.print()">In hướng dẫn / Lưu PDF</button></div></footer>
+<script>
+(function () {
+    const backLink = document.getElementById('back-link');
+    const returnUrl = new URLSearchParams(
+        location.search
+    ).get('return');
+
+    if (!returnUrl) return;
+
+    const target = new URL(returnUrl, location.href);
+    const root = new URL('./', location.href);
+    const index = new URL('./index.html', location.href);
+
+    if (
+        target.origin === location.origin &&
+        (
+            target.pathname === root.pathname ||
+            target.pathname === index.pathname
+        )
+    ) {
+        backLink.href = target.href;
+
+        backLink.addEventListener('click', function (event) {
+            if (
+                document.referrer === target.href &&
+                history.length > 1
+            ) {
+                event.preventDefault();
+                history.back();
+            }
+        });
+    }
+})();
+</script>
+
 </body>
 </html>
