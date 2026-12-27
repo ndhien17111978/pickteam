@@ -24,7 +24,7 @@ function render(){
  if(mode==='login')return;$('#newperiod').hidden=role!=='admin';$('#authscreen').hidden=true;$('#app-layout').hidden=false;$('#account').innerHTML='<span class="account-email" title="'+esc(auth.session?.email)+'">'+esc(auth.session?.email||'Tài khoản')+'</span>'+btn('Đăng xuất','logout','','light');
  $('#nav').innerHTML=nav.map(([k,i,t])=>'<button class="navitem '+(tab===k?'active':'')+'" data-tab="'+k+'"><span class="navicon">'+i+'</span>'+t+'</button>').join('');
  $('#heading').textContent=nav.find(n=>n[0]===tab)[2];$('#period').innerHTML=Object.keys(state.periods).sort().reverse().map(m=>'<option value="'+m+'" '+(state.selected===m?'selected':'')+'>'+monthLabel(m)+'</option>').join('')||'<option>Chưa có kỳ</option>';
- $('#banner').innerHTML='<div class="banner"><span class="badge '+(role==='viewer'?'warn':'good')+'">'+(role==='viewer'?'VIEW ONLY':'SUPABASE')+'</span><span>'+(role==='viewer'?'Dữ liệu thật • chỉ xem, không chỉnh sửa':'Dữ liệu thật • lưu tập trung • tài khoản quản trị')+'</span><span style="margin-left:auto">'+(p()?badge(p().status):'')+'</span></div>';
+ $('#banner').innerHTML='<div class="banner"><span class="badge '+(role==='viewer'?'warn':'good')+'">'+(role==='viewer'?'VIEW ONLY':'SUPABASE')+'</span><span>'+(role==='viewer'?'Chỉ xem, không chỉnh sửa':'Lưu tập trung • tài khoản quản trị')+'</span><span style="margin-left:auto">'+(p()?badge(p().status):'')+'</span></div>';
  if(!p()&&tab!=='members'){$('#view').innerHTML=panel('Chưa có kỳ',role==='viewer'?'<p>Chưa có dữ liệu kỳ. Vui lòng liên hệ Admin.</p>':'<p>Thêm thành viên, sau đó tạo kỳ tháng đầu tiên.</p>',btn('Tạo kỳ','newperiod','','primary'));return}
  $('#view').innerHTML=({dashboard, members,reg,book,ledger,fees,payments}[tab])();
 }
